@@ -1,0 +1,33 @@
+name: Check packages
+
+on:
+  pull_request:
+    paths:
+      - "packages/**"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Jabu
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/jabu
+          gh release download --repo jabulang/jabu --pattern "*linux-x86_64.tar.gz" --dir /tmp/jabu
+          tar -xzf /tmp/jabu/*.tar.gz -C /tmp/jabu
+          dirname "$(find /tmp/jabu -type f -name jabu | head -n 1)" >> "$GITHUB_PATH"
+
+      - name: Check the packages
+        env:
+          BASE_REF: origin/${{ github.base_ref }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: python3 scripts/check.py

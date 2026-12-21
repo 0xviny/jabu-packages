@@ -1,0 +1,13 @@
+{
+  "name": "nome_do_pacote",
+  "description": "O que o pacote faz, em uma frase",
+  "authors": [
+    { "name": "Seu Nome", "github": "seu-usuario" }
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/seu-usuario/seu-repositorio",
+  "keywords": ["exemplo"],
+  "versions": [
+    { "version": "0.1.0", "commit": "o hash completo do commit, com 40 caracteres" }
+  ]
+}
