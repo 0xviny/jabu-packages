@@ -1,0 +1,13 @@
+{
+  "name": "logger",
+  "description": "Mensagens coloridas no terminal: info, success, warn, error e debug",
+  "authors": [
+    { "name": "Antônio Vinicius", "github": "vinipiresdev" }
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/vinipiresdev/jabu-logger",
+  "keywords": ["log", "terminal", "cores"],
+  "versions": [
+    { "version": "0.1.0", "commit": "e1e48d06fde12040f1f03f0e1f4e8a42fb151cb3" }
+  ]
+}
