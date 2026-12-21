@@ -1,0 +1,13 @@
+{
+  "name": "jup",
+  "description": "UI de terminal estilo Ink: caixa, texto colorido, spinner e progresso",
+  "authors": [
+    { "name": "Gabriel", "github": "csh32" }
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/csh32/jup",
+  "keywords": ["ui", "terminal", "tui", "ink"],
+  "versions": [
+    { "version": "0.1.0", "commit": "1093223f4ac004c05c69fb73e6f9c606a567ffb6" }
+  ]
+}
