@@ -1,0 +1,13 @@
+{
+  "name": "jabux",
+  "description": "Sites em Jabu com componentes no estilo JSX, renderizados no servidor, com HTMX",
+  "authors": [
+    { "name": "0xviny", "github": "0xviny" }
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/0xviny/jabux",
+  "keywords": ["web", "html", "jsx", "componentes", "htmx"],
+  "versions": [
+    { "version": "0.1.0", "commit": "c8730a3a8742b58a383ffe2848b871a4e4811aa6" }
+  ]
+}
