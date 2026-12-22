@@ -27,7 +27,9 @@ MAX_ARCHIVE = 5 * 1024 * 1024        # 5 MB compressed
 MAX_UNPACKED = 20 * 1024 * 1024      # 20 MB unpacked
 MAX_FILES = 1000
 RESERVED = {"std", "jabu", "main", "test", "tests", "core", "lib", "jabu_modules"}
-FIELDS = {"name", "description", "authors", "license", "repository", "keywords", "homepage", "versions"}
+FIELDS = {"name", "description", "authors", "license", "repository", "keywords", "homepage", "icon", "versions"}
+ICON = re.compile(r"[^\s]+\.(png|jpe?g|gif|webp|svg)", re.IGNORECASE)
+MAX_ICON = 1024 * 1024               # 1 MB
 
 NAME = re.compile(r"[a-z][a-z0-9_]{1,31}")
 GITHUB_USER = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?")
@@ -109,6 +111,10 @@ def check_manifest(name, manifest, problems):
         isinstance(word, str) and 1 <= len(word) <= 30 for word in keywords
     ):
         problems.add("'keywords' must be a list of up to 10 short words")
+
+    icon = manifest.get("icon")
+    if icon is not None and (not isinstance(icon, str) or not icon.startswith("https://") or not ICON.fullmatch(icon)):
+        problems.add("'icon' must be an https:// address of a .png, .jpg, .gif, .webp or .svg image")
 
     homepage = manifest.get("homepage")
     if homepage is not None and (not isinstance(homepage, str) or not homepage.startswith("https://")):
@@ -271,6 +277,37 @@ def check_version(name, manifest, entry, problems):
         if not inside or not os.path.isfile(os.path.join(code, main)):
             problems.add(f"{version}: the main file '{main}' does not exist")
             return
+
+        def inside_package(relative):
+            if not isinstance(relative, str) or relative.startswith(("/", "\\")) or ".." in relative or ":" in relative:
+                return None
+            full = os.path.realpath(os.path.join(code, relative))
+            return full if full.startswith(os.path.realpath(code) + os.sep) else None
+
+        # the picture of the marketplace: an https address, or an image of the repository
+        icon = info.get("icon")
+        if icon is not None:
+            if not isinstance(icon, str) or not ICON.fullmatch(icon):
+                problems.add(f"{version}: 'icon' in jabu.json must be a .png, .jpg, .gif, .webp or .svg image")
+            elif not icon.startswith("https://"):
+                path = inside_package(icon)
+                if path is None or not os.path.isfile(path):
+                    problems.add(f"{version}: the icon '{icon}' is not in the repository")
+                elif os.path.getsize(path) > MAX_ICON:
+                    problems.add(f"{version}: the icon '{icon}' has more than 1 MB")
+
+        # templates for "jabu init name:template": folders of the repository
+        templates = info.get("templates", {})
+        if not isinstance(templates, dict):
+            problems.add(f"{version}: 'templates' in jabu.json must be an object, like {{\"bot\": \"./templates/bot/\"}}")
+            templates = {}
+        for template, folder in templates.items():
+            if not re.fullmatch(r"[a-zA-Z0-9_-]{1,40}", template):
+                problems.add(f"{version}: the template name '{template}' must use only letters, numbers, - and _")
+                continue
+            path = inside_package(folder)
+            if path is None or not os.path.isdir(path):
+                problems.add(f"{version}: the template '{template}' points to '{folder}', which is not a folder of the repository")
 
         dependencies = info.get("dependencies", {})
         if not isinstance(dependencies, dict):

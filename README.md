@@ -37,6 +37,8 @@ Isso cria um `jabu.json`. Deixe ele assim:
 - `main`: o arquivo que o `import meu_pacote` abre.
 - Só o que tem `pub` pode ser usado por quem instala: `pub fn`, `pub struct`.
 - Se quiser, coloque testes em `tests/`: cada `teste.jabu` com um `teste.out` com a saída esperada. Eles rodam antes de publicar.
+- Se quiser uma foto no marketplace, coloque `"icon": "icon.png"` (uma imagem do repositório, até 1 MB, `.png`, `.jpg`, `.gif`, `.webp` ou `.svg`) ou um endereço `https://`. Quadrada fica melhor. Sem `icon`, o pacote aparece sem foto.
+- Se o pacote serve de ponto de partida pra projetos, coloque `"templates": { "bot": "./templates/bot/" }`. Aí qualquer um começa um projeto com `jabu init meu_pacote:bot`.
 
 Confira se não tem erro:
 
@@ -82,6 +84,7 @@ Um workflow confere o pull request antes de qualquer pessoa olhar. Ele:
 - confere se nenhuma versão publicada foi mudada ou apagada;
 - baixa o código daquele commit e confere o tamanho (até 5 MB);
 - confere se o `jabu.json` tem o mesmo nome e a mesma versão;
+- confere se o `icon` e as pastas de `templates` existem no repositório;
 - instala as dependências, roda `jabu check` e os testes em `tests/`.
 
 Se algo der errado, o pull request fica com um ✗ e a lista do que corrigir aparece em **Details**.
