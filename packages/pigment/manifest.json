@@ -1,13 +1,14 @@
 {
   "name": "pigment",
-  "description": "Biblioteca simples e expressiva para adicionar cores e estilos a textos no terminal.",
+  "description": "A simple and expressive library for adding colors and styles to terminal text.",
   "authors": [
     { "name": "Ybson Coelho", "github": "Ybson-Coelho" }
   ],
   "license": "MIT",
   "repository": "https://github.com/Ybson-Coelho/Pigment",
-  "keywords": ["terminal", "cores", "estilização"],
+  "keywords": ["terminal", "colors", "styling"],
   "versions": [
-    { "version": "0.1.0", "commit": "10eb3c813e116b8ea570945627fa9973971d59c7" }
+    { "version": "0.1.0", "commit": "10eb3c813e116b8ea570945627fa9973971d59c7" },
+    { "version": "0.2.0", "commit": "a82ae6aeaec44955517de5b38e7208ce8657c842" }
   ]
 }
