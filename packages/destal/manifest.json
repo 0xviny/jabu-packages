@@ -1,0 +1,13 @@
+{
+  "name": "destal",
+  "description": "Framework de testes simples: casos com handler bool e placar no terminal",
+  "authors": [
+    { "name": "Gabriel", "github": "csh32" }
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/csh32/destal",
+  "keywords": ["test", "testing", "tdd"],
+  "versions": [
+    { "version": "1.0.0", "commit": "e344224b828f3c556fe5dd2c1882baaa4e27550a" }
+  ]
+}
