@@ -1,6 +1,6 @@
 {
   "name": "pigment",
-  "description": "Biblioteca simples e expressiva para adicionar cores e estilos a textos no terminal da linguagem Jabu.",
+  "description": "Biblioteca simples e expressiva para adicionar cores e estilos a textos no terminal.",
   "authors": [
     { "name": "Ybson Coelho", "github": "Ybson-Coelho" }
   ],
