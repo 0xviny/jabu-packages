@@ -9,6 +9,6 @@
   "keywords": ["terminal", "colors", "styling"],
   "versions": [
     { "version": "0.1.0", "commit": "10eb3c813e116b8ea570945627fa9973971d59c7" },
-    { "version": "0.2.0", "commit": "ee2a1d271421142805b87be13b2fb0b3f88be7ee" }
+    { "version": "0.2.0", "commit": "3f1095e74260ce21a009ac44da6f50fb10fba783" }
   ]
 }
