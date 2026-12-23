@@ -1,0 +1,13 @@
+{
+  "name": "hue",
+  "description": "Extract the main colors from an image, all in Jabu.",
+  "authors": [
+    { "name": "Souza", "github": "eternalsouza" }
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/eternalsouza/Hue",
+  "keywords": ["image", "color"],
+  "versions": [
+    { "version": "0.1.0", "commit": "559d33d1076c45d8451ec06e6c9d826b66bb1ab5" }
+  ]
+}
